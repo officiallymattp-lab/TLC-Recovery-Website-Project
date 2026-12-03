@@ -112,8 +112,10 @@ function YesNoButtons({
 
 const INTAKE_ENDPOINT_URL =
   (import.meta.env.VITE_INTAKE_WEBHOOK_URL as string | undefined)?.trim() || '';
+const INTAKE_ORG_SLUG = 'tlc-recovery-house';
 
 function isTestModeActive(): boolean {
+  if (!import.meta.env.DEV) return false;
   if (typeof window === 'undefined') return false;
   const params = new URLSearchParams(window.location.search);
   return params.get('test') === 'true' || window.location.search.includes('test=true');
@@ -225,7 +227,7 @@ export function IntakeApplication({
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
   const [submissionOutcome, setSubmissionOutcome] = useState<
-    'idle' | 'sent' | 'preview' | 'honeypot_blocked'
+    'idle' | 'sent' | 'honeypot_blocked'
   >('idle');
 
   useEffect(() => {
@@ -566,9 +568,17 @@ export function IntakeApplication({
 
     if (!validateStep(5)) return;
 
+    if (!INTAKE_ENDPOINT_URL) {
+      setSubmitError(
+        'Online applications are temporarily unavailable. Your answers remain on this page and have not been sent. Please call Crystal directly at (256) 445-0553.'
+      );
+      return;
+    }
+
     // Build clean, individualized JSON payload ready for backend PDF export & WayMarkOS import
     const structuredPayload = {
       ...formData,
+      org_slug: INTAKE_ORG_SLUG,
       website_url: formData.website_url,
       medications:
         formData.takes_prescription_meds === 'yes'
@@ -583,36 +593,25 @@ export function IntakeApplication({
 
     setIsSubmitting(true);
 
-    if (INTAKE_ENDPOINT_URL) {
-      try {
-        const response = await fetch(INTAKE_ENDPOINT_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(structuredPayload),
-        });
-        if (!response.ok) {
-          throw new Error(`Submission returned status ${response.status}`);
-        }
-        setIsSubmitting(false);
-        setSubmissionOutcome('sent');
-        setIsSubmitted(true);
-        scrollFormIntoView();
-      } catch {
-        setIsSubmitting(false);
-        setSubmitError(
-          'We could not reach the application server right now. Please try again or call Crystal directly at (256) 445-0553.'
-        );
+    try {
+      const response = await fetch(INTAKE_ENDPOINT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(structuredPayload),
+      });
+      if (response.status !== 201) {
+        throw new Error(`Submission returned status ${response.status}`);
       }
-      return;
-    }
-
-    // Static preview mode (no VITE_INTAKE_WEBHOOK_URL configured yet)
-    setTimeout(() => {
       setIsSubmitting(false);
-      setSubmissionOutcome('preview');
+      setSubmissionOutcome('sent');
       setIsSubmitted(true);
       scrollFormIntoView();
-    }, 850);
+    } catch {
+      setIsSubmitting(false);
+      setSubmitError(
+        'We could not reach the application server right now. Please try again or call Crystal directly at (256) 445-0553.'
+      );
+    }
   };
 
   const handleReset = () => {
@@ -652,6 +651,16 @@ export function IntakeApplication({
             Applying for our Women&rsquo;s Homes in Somerville or our Men&rsquo;s Josiah House in Hartselle takes just a few minutes. Answer honestly and at your own pace.
           </p>
         </div>
+
+        {!INTAKE_ENDPOINT_URL && (
+          <div
+            role="alert"
+            className="mt-6 rounded-xl border border-[#B85D43]/40 bg-white p-4 text-sm text-[#742f20]"
+          >
+            Online applications are temporarily unavailable. Please do not enter personal
+            information here; call Crystal directly at (256) 445-0553.
+          </div>
+        )}
 
         {/* Calm 3-Step Reassurance Strip */}
         <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
@@ -2569,31 +2578,7 @@ export function IntakeApplication({
                         <code className="font-mono">website_url</code>) was POSTed to{' '}
                         <code className="font-mono">{INTAKE_ENDPOINT_URL}</code>.
                       </>
-                    ) : (
-                      <>
-                        <strong>Human Path Validated (Preview Mode):</strong> All 5 steps passed
-                        with an empty <code className="font-mono">website_url</code> honeypot. No
-                        PDF/email was sent because{' '}
-                        <code className="font-mono">VITE_INTAKE_WEBHOOK_URL</code> is not
-                        configured yet.
-                      </>
-                    )}
-                  </p>
-                </div>
-              )}
-
-              {/* Clearly Labeled Preview Mode Note (shown when no live webhook URL is configured) */}
-              {!INTAKE_ENDPOINT_URL && (
-                <div className="mt-8 bg-[#F2ECE1] border border-[#E4DDD1] rounded-xl p-4 text-left">
-                  <p className="text-xs font-semibold text-[#2C4A3E]">
-                    Interactive Preview Notice
-                  </p>
-                  <p className="mt-1 text-xs text-[#57514D] leading-relaxed">
-                    This live preview demonstrates the 5-step official resident intake flow in your browser without transmitting data to an external server. For immediate bed inquiries today, please call Crystal directly 24/7 at{' '}
-                    <a href="tel:+12564450553" className="font-semibold text-[#2C4A3E] underline">
-                      (256) 445-0553
-                    </a>
-                    .
+                    ) : null}
                   </p>
                 </div>
               )}
