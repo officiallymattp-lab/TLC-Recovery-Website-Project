@@ -1,21 +1,22 @@
 import { useState } from 'react';
 import { ChevronDown, MapPin, Phone } from 'lucide-react';
+import { PAYMENT_PLATFORMS, PaymentBrandIcon } from './PaymentBrandIcons';
 
 const FAQ_ITEMS = [
   {
     question: 'Do you offer housing for both women and men?',
     answer:
-      "Yes. TLC Recovery House operates dedicated, gender-specific sober living homes across North Alabama: TLC Women's Recovery House (9-month structured program) and TLC Grad House (step-down transitional home for program graduates) in Somerville serve women exclusively, while TLC Josiah House in Hartselle serves men exclusively.",
+      "Yes. TLC Recovery House operates dedicated, gender-specific sober/clean recovery homes across North Alabama: TLC Women's Recovery House (9-month structured program) and TLC Grad House (step-down transitional home for program graduates) in Somerville serve women exclusively, while TLC Josiah House in Hartselle serves men exclusively.",
   },
   {
     question: 'Do I have to complete inpatient rehab before applying to TLC Recovery House?',
     answer:
-      'No—inpatient rehab is not strictly required before applying. Women and men join us from treatment programs, correctional or court transitions, unsafe home environments, or directly when they are ready for structured sober living. During your phone call with Crystal, we will talk honestly about where you are and make sure TLC is the right next step.',
+      'No—inpatient rehab is not strictly required before applying. Women and men join us from treatment programs, correctional or court transitions, unsafe home environments, or directly when they are ready for structured sober/clean living. During your phone call with Crystal, we will talk honestly about where you are and make sure TLC is the right next step.',
   },
   {
     question: 'Does TLC Recovery House provide medical detox?',
     answer:
-      'No. TLC Recovery House and TLC Josiah House are peer-led 12-step sober living residences, not licensed medical detox or inpatient clinical facilities. If you are currently experiencing acute physical withdrawal and need medical stabilization first, please call Crystal at (256) 445-0553—we will gladly help connect you with safe local detox resources so you can transition to TLC once cleared.',
+      'No. TLC Recovery House and TLC Josiah House are peer-led 12-step recovery residences, not licensed medical detox or inpatient clinical facilities. If you are currently experiencing acute physical withdrawal and need medical stabilization first, please call Crystal at (256) 445-0553—we will gladly help connect you with safe local detox resources so you can transition to TLC once cleared.',
   },
   {
     question: 'Can I arrive without a job, money, or a car?',
@@ -52,7 +53,7 @@ export function FaqSection() {
             Honest Answers Before You Call or Apply.
           </h2>
           <p className="mt-3 text-base sm:text-lg text-[#57514D] leading-relaxed">
-            Reaching out for sober living brings up practical questions. If yours isn&rsquo;t answered below, call Crystal anytime at{' '}
+            Reaching out for sober/clean recovery housing brings up practical questions. If yours isn&rsquo;t answered below, call Crystal anytime at{' '}
             <a
               href="tel:+12564450553"
               className="font-semibold text-[#2C4A3E] underline decoration-[#C98A3A] underline-offset-4"
@@ -117,8 +118,28 @@ export function SiteFooter({ onNavigateSection, onOpenPhotos }: SiteFooterProps)
               We Do Recover Together — Never Alone
             </p>
             <p className="mt-4 text-sm text-[#57514D] leading-relaxed max-w-md">
-              A peer-led 12-step sober living network for women and men across North Alabama—rooted in unconditional love, daily accountability, and lifelong fellowship.
+              A peer-led 12-step sober/clean recovery housing network for women and men across North Alabama—rooted in unconditional love, daily accountability, and lifelong fellowship.
             </p>
+            <div className="mt-5">
+              <p className="text-xs font-semibold tracking-wide text-[#57514D] mb-2.5">
+                Ways to Give Online
+              </p>
+              <div className="flex flex-wrap items-center gap-2">
+                {PAYMENT_PLATFORMS.map((platform) => (
+                  <a
+                    key={platform.id}
+                    href={platform.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={platform.ariaLabel}
+                    className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-[#FAF7F2] border border-[#E4DDD1] hover:border-[#2C4A3E] hover:bg-[#E6EFEA]/60 text-xs font-semibold text-[#24201E] transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2C4A3E]"
+                  >
+                    <PaymentBrandIcon id={platform.id} className="w-5 h-5 shrink-0" />
+                    <span>{platform.name}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
           </div>
 
           {/* Locations & 24/7 Line */}
@@ -209,6 +230,15 @@ export function SiteFooter({ onNavigateSection, onOpenPhotos }: SiteFooterProps)
                   className="hover:text-[#2C4A3E] transition-colors"
                 >
                   501(c)(3) Donate &amp; Expand
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigateSection('counseling-resources')}
+                  className="hover:text-[#2C4A3E] transition-colors"
+                >
+                  Recommended Counseling
                 </button>
               </li>
             </ul>

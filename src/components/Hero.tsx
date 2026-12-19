@@ -49,7 +49,7 @@ export function Hero({ onSelectPathway }: HeroProps) {
             </h1>
 
             <p className="mt-6 text-base sm:text-lg leading-relaxed text-[#57514D] max-w-2xl">
-              You don&rsquo;t have to carry this alone anymore. TLC Recovery House provides structured, loving, 12-step sober living for both women and men ready for a fresh start&mdash;with dedicated women&rsquo;s homes in Somerville and our men&rsquo;s home, TLC Josiah House, in Hartselle&mdash;led by grateful individuals in long-term recovery who know the road because we&rsquo;ve walked it ourselves.
+              You don&rsquo;t have to carry this alone anymore. TLC Recovery House provides structured, loving, 12-step sober/clean living for both women and men ready for a fresh start&mdash;with dedicated women&rsquo;s homes in Somerville and our men&rsquo;s home, TLC Josiah House, in Hartselle&mdash;led by grateful individuals in long-term recovery who know the road because we&rsquo;ve walked it ourselves.
             </p>
 
             {/* Dual CTAs */}

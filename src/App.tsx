@@ -6,6 +6,7 @@ import { LifeAndStory } from './components/LifeAndStory';
 import { IntakeApplication } from './components/IntakeApplication';
 import { DonationExpansion } from './components/DonationExpansion';
 import { FaqSection, SiteFooter } from './components/FaqAndFooter';
+import { RecommendedCounseling } from './components/RecommendedCounseling';
 import { PhotoGallery } from './components/PhotoGallery';
 import type { ApplyingAs, ResidenceChoice } from './types/intake';
 
@@ -108,6 +109,7 @@ export default function App() {
             />
             <DonationExpansion />
             <FaqSection />
+            <RecommendedCounseling />
           </>
         )}
       </main>

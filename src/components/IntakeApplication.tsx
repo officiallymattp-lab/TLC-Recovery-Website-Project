@@ -205,7 +205,7 @@ function createSampleTestApplication(simulateBot: boolean): IntakeFormData {
     ec2_address: '204 Cedar Ave, Decatur, AL 35601',
 
     reason_for_residency:
-      'I am ready to break the cycle and build a steady, sober life surrounded by women who truly understand recovery. I want structure, daily 12-step meetings, and accountability so I can rebuild trust with my family.',
+      'I am ready to break the cycle and build a steady life of recovery surrounded by women who truly understand recovery. I want structure, daily 12-step meetings, and accountability so I can rebuild trust with my family.',
     landlord_tenant_waiver_accepted: true,
     twelve_step_attestation_accepted: true,
     electronic_signature: 'Jordan Marie Taylor',
@@ -895,7 +895,7 @@ export function IntakeApplication({
                             I am applying for myself
                           </span>
                           <span className="block text-xs text-[#57514D] mt-0.5">
-                            Seeking a safe sober living bed for myself.
+                            Seeking a safe sober/clean recovery bed for myself.
                           </span>
                         </button>
 

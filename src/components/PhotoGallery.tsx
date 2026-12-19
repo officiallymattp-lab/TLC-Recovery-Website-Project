@@ -196,7 +196,7 @@ export function PhotoGallery({ onBackToHome, onApplyOnline }: PhotoGalleryProps)
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
           <div className="max-w-2xl">
             <p className="text-sm font-semibold tracking-wide text-[#C98A3A]">
-              Women&rsquo;s &amp; Men&rsquo;s Sober Living · Open 24/7
+              Women&rsquo;s &amp; Men&rsquo;s Sober/Clean Recovery Housing · Open 24/7
             </p>
             <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-[#FAF7F2]">
               Ready to take the next step?

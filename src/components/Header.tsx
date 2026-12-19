@@ -57,7 +57,7 @@ export function Header({ activeView, onNavigateSection, onOpenPhotos }: HeaderPr
       <div className="bg-[#2C4A3E] text-[#FAF7F2] border-b border-[#FAF7F2]/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex items-center justify-between gap-3 text-xs sm:text-sm">
           <p className="truncate font-medium tracking-wide text-[#E6EFEA]">
-            Open 24/7 in North Alabama <span aria-hidden="true" className="mx-1.5 text-[#C98A3A]">•</span> Women&apos;s &amp; Men&apos;s Sober Living <span aria-hidden="true" className="hidden md:inline mx-1.5 text-[#C98A3A]">•</span> <span className="hidden md:inline">You don&apos;t have to walk this alone</span>
+            Open 24/7 in North Alabama <span aria-hidden="true" className="mx-1.5 text-[#C98A3A]">•</span> Women&apos;s &amp; Men&apos;s Sober/Clean Recovery Housing <span aria-hidden="true" className="hidden md:inline mx-1.5 text-[#C98A3A]">•</span> <span className="hidden md:inline">You don&apos;t have to walk this alone</span>
           </p>
           <a
             href="tel:+12564450553"

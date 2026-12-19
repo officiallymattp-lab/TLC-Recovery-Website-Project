@@ -11,7 +11,7 @@ const PILLARS = [
     title: 'Daily Recovery Meetings & Community',
     highlight: 'NA, AA, CA & RU meetings plus sponsor support',
     description:
-      'Recovery grows in fellowship. Residents attend daily NA, AA, CA, and RU meetings, work closely with sponsors, have access to welcoming local church options, and travel together to regional sober events across North Alabama.',
+      'Recovery grows in fellowship. Residents attend daily NA, AA, CA, and RU meetings, work closely with sponsors, have access to welcoming local church options, and travel together to regional recovery events across North Alabama.',
   },
   {
     number: '03',
@@ -41,7 +41,7 @@ export function TlcDifference() {
             Peer-Led Structure Rooted in Dignity, Faith, and Practical Healing.
           </h2>
           <p className="mt-4 text-base sm:text-lg leading-relaxed text-[#57514D]">
-            We don&rsquo;t offer a cold clinical facility. Across our women&rsquo;s and men&rsquo;s residences, we offer real homes where structure protects your sobriety and genuine fellowship walks you through the hard days.
+            We don&rsquo;t offer a cold clinical facility. Across our women&rsquo;s and men&rsquo;s residences, we offer real homes where structure protects your recovery and genuine fellowship walks you through the hard days.
           </p>
         </div>
 

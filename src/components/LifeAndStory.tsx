@@ -27,7 +27,7 @@ const HOMES = [
     location: 'Somerville, AL',
     established: 'Est. Sept 21, 2025',
     description:
-      'Step-down transitional housing exclusively for women who graduate from our 9-month program—providing ongoing sober fellowship while building savings and full independence.',
+      'Step-down transitional housing exclusively for women who graduate from our 9-month program—providing ongoing fellowship and recovery while building savings and full independence.',
     ctaLabel: "Inquire About Women's Program",
     accentBorder: 'border-[#E4DDD1]',
   },
@@ -78,7 +78,7 @@ export function LifeAndStory({ onSelectResidence, onOpenPhotos }: LifeAndStoryPr
                 Our Homes Across North Alabama
               </p>
               <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-[#24201E]">
-                Dedicated Sober Living Sanctuaries for Both Women and Men.
+                Dedicated Sober/Clean Recovery Homes for Both Women and Men.
               </h2>
               <p className="mt-4 text-base sm:text-lg leading-relaxed text-[#57514D]">
                 Each TLC home is gender-specific, peer-led, and anchored in the same 12-step accountability—offering women dedicated residences in Somerville and men a dedicated sanctuary at TLC Josiah House in Hartselle.
@@ -226,7 +226,7 @@ export function LifeAndStory({ onSelectResidence, onOpenPhotos }: LifeAndStoryPr
                     </h3>
                   </div>
                   <p className="mt-2 text-sm text-[#57514D] leading-relaxed">
-                    Random screenings and zero-tolerance safety standards protect every resident&rsquo;s sobriety across Somerville and Hartselle.
+                    Random screenings and zero-tolerance safety standards protect every resident&rsquo;s recovery across Somerville and Hartselle.
                   </p>
                 </div>
 
@@ -258,7 +258,7 @@ export function LifeAndStory({ onSelectResidence, onOpenPhotos }: LifeAndStoryPr
                 </h3>
 
                 <p className="mt-3 text-base leading-relaxed text-[#E6EFEA]">
-                  Recovery is sweeter when families heal together. Every month, we open our doors for shared meals, laughter, and connection—welcoming parents, children, loved ones, and community supporters into a safe, joyful, sober space.
+                  Recovery is sweeter when families heal together. Every month, we open our doors for shared meals, laughter, and connection—welcoming parents, children, loved ones, and community supporters into a safe, joyful recovery space.
                 </p>
 
                 <div className="mt-6 pt-6 border-t border-[#FAF7F2]/15 grid grid-cols-1 sm:grid-cols-2 gap-5">
